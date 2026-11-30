@@ -1,3 +1,4 @@
+import '../../components/tab_change_announcer.dart';
 import '../../components/expressive_loading_indicator.dart';
 // ignore_for_file: constant_identifier_names
 
@@ -31,6 +32,19 @@ enum TopicMenuItem {
         TopicMenuItem.Follow => '关注',
         TopicMenuItem.Block => '屏蔽',
       };
+}
+
+bool isSortableTagFeedUrl(String? url) =>
+    url != null && url.contains('/topic/tagFeedList');
+
+/// Server sort fields offered by the tag feed's own sort card.
+String tagFeedUrlWithSort(String url, TopicSortType type) {
+  final base = url.replaceAll(RegExp(r'&sortField=[^&]*'), '');
+  return switch (type) {
+    TopicSortType.DEFAULT => base,
+    TopicSortType.DATELINE => '$base&sortField=dateline_desc',
+    TopicSortType.HOT => '$base&sortField=rank_score',
+  };
 }
 
 enum TopicSortType {
@@ -107,8 +121,11 @@ class _TopicPageState extends State<TopicPage> with TickerProviderStateMixin {
   }
 
   void setShouldShowActions(int index) {
-    _shouldShowActions = _topicController.entityType == 'product' &&
-        _topicController.tabList![index].title == '讨论';
+    final tab = _topicController.tabList![index];
+    // Product discussions and tag discussions (#46) both accept a sort field.
+    _shouldShowActions =
+        (_topicController.entityType == 'product' && tab.title == '讨论') ||
+            isSortableTagFeedUrl(tab.url);
   }
 
   Widget _buildBody(LoadingState topicState) {
@@ -325,20 +342,26 @@ class _TopicPageState extends State<TopicPage> with TickerProviderStateMixin {
                   ? Center(
                       child: Text('已屏蔽 ${_topicController.title}'),
                     )
-                  : TabBarView(
-                      controller: _tabController,
-                      children: _topicController.tabList!
-                          .map((item) => TopicContent(
-                                random: _random,
-                                tag: _topicController.tag,
-                                id: _topicController.id,
-                                index: _topicController.tabList!.indexOf(item),
-                                entityType: _topicController.entityType!,
-                                url: item.url.toString(),
-                                title: item.title.toString(),
-                              ))
+                  : TabChangeAnnouncer(
+                      controller: _tabController!,
+                      labels: _topicController.tabList!
+                          .map((item) => item.title.toString())
                           .toList(),
-                    ),
+                      child: TabBarView(
+                        controller: _tabController,
+                        children: _topicController.tabList!
+                            .map((item) => TopicContent(
+                                  random: _random,
+                                  tag: _topicController.tag,
+                                  id: _topicController.id,
+                                  index:
+                                      _topicController.tabList!.indexOf(item),
+                                  entityType: _topicController.entityType!,
+                                  url: item.url.toString(),
+                                  title: item.title.toString(),
+                                ))
+                            .toList(),
+                      )),
             )
           : Scaffold(
               appBar: AppBar(),
