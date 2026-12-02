@@ -12,13 +12,13 @@
 ![Platforms](https://img.shields.io/badge/平台-Android%20%7C%20Windows-486B78?style=flat-square)
 ![Status](https://img.shields.io/badge/狀態-持續維護中-6E8B74?style=flat-square)
 
-[下載最新版](https://github.com/TG-Twilight/c001apk/releases/latest) · [回報問題](https://github.com/TG-Twilight/c001apk/issues) · [參與開發](docs/DEVELOPMENT.md)
+[原始版本](https://github.com/TG-Twilight/c001apk/releases/latest) · [回報原版問題](https://github.com/TG-Twilight/c001apk/issues) · [參與原版開發](docs/DEVELOPMENT.md)
 
 </div>
 
 ## 關於
 
-基於 [c001apk-flutter](https://github.com/bggRGjQaUbCoE/c001apk-flutter) 持續維護的非官方酷安用戶端，主要支援 Android 與 Windows。在輕量、簡體中文的瀏覽體驗上，加入 HDR／Live 實況圖片、液態玻璃、大螢幕閱讀和本機內容過濾，由於對『 android.permission.QUERY_ALL_PACKAGES 』權限的反感，特fork來ban掉該權限
+基於 [c001apk-flutter](https://github.com/bggRGjQaUbCoE/c001apk-flutter) 持續維護的非官方酷安用戶端，主要支援 Android 與 Windows。在輕量的瀏覽體驗上，加入 HDR／Live 實況圖片、液態玻璃、大螢幕閱讀和本機內容過濾，由於對『 android.permission.QUERY_ALL_PACKAGES 』權限的反感，特fork來ban掉該權限
 
 ## 特色功能
 
@@ -77,7 +77,7 @@ Windows · 1.5.2（2026-11-08）
 
 ## 下載與安裝
 
-從本專案的 [Releases](https://github.com/TG-Twilight/c001apk/releases/latest) 下載正式完整版。本次 README 對應版本為 **1.5.2**，更新內容請參閱 [版本發行說明](https://github.com/TG-Twilight/c001apk/releases/tag/1.5.2-release)。
+從 [Actions](https://github.com/wasd52030/c001apk/actions) 選一個 action，在其 Artifacts 中下載，各平台、簽署與手動建置方式請參閱 [雲端建置指南](docs/CI.md)。
 
 | 平台 | 安裝套件與支援情況 |
 | --- | --- |
@@ -87,8 +87,6 @@ Windows · 1.5.2（2026-11-08）
 | **iOS** | 提供 arm64 未簽署 IPA，需自行簽署後安裝，實際執行體驗仍待驗證。 |
 
 自行建置請參閱 [開發指南](docs/DEVELOPMENT.md)。
-
-雲端建置套件可從 [Actions](https://github.com/TG-Twilight/c001apk/actions/workflows/build.yml) 的 Artifacts 下載，各平台、簽署與手動建置方式請參閱 [雲端建置指南](docs/CI.md)。
 
 反覆遇到人機驗證時，可在引導流程或裝置設定中主動取得數盟 ID，也可參閱 [從官方酷安匯入裝置識別碼](docs/DEVICE_ID_IMPORT.md) 手動匯入。不會在啟動或返回前景時自動取得識別碼；取得或匯入裝置識別碼不保證能永久免除驗證。
 
