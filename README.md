@@ -28,50 +28,50 @@
 | --- | --- |
 | **HDR 圖片** | 在裝置與顯示條件支援的情況下呈現 HDR 高光；不支援 HDR 時則載入高畫質 SDR。支援儲存原始檔，也可開啟「我不想看 HDR」，讓靜態大圖一律使用高畫質 SDR。 |
 | **Live 實況圖片** | 在大圖檢視器中播放實況圖片，支援自動播放一次、手動循環播放，以及儲存實況原始檔。 |
-| **液態玻璃** | 頂部分類、懸浮導覽、搜尋和選單會隨背景內容呈現折射與色散效果，提供低／中／高／完整四種強度，也可以關閉。 |
+| **液態玻璃** | 頂部分類、懸浮導覽、搜尋和選單會隨背景內容呈現折射與色散效果，提供低／中／高／完整四種強度，也可以關閉；Windows 端為普通磨砂效果。 |
 | **悄悄關注** | 將感興趣的使用者加入本機名單，集中瀏覽其動態，無須向帳號發起關注操作；訪客也可使用本機關注功能。 |
 | **貼文／文章儲存** | 將正文、作者、來源及部分留言匯出為 Markdown 或離線 HTML；HTML 可將圖片內嵌在同一個檔案中，方便離線閱讀與歸檔。 |
 | **屏蔽傻逼內容** | 依照個人瀏覽偏好減少低俗內容的干擾。提供標準／嚴格兩種模式、話題與作者名單、文字規則、個人規則及訂閱更新；列表會靜默過濾，支援例外與暫時檢視。預設關閉，僅影響本機顯示。 |
-| **桌面與大螢幕閱讀** | 動態牆會隨視窗寬度切換為一至四欄，閱讀時正文置中，右側可繼續瀏覽；支援即時縮放視窗、獨立捲動、鍵盤操作與滑鼠前進／後退側鍵。 |
+| **桌面與大螢幕閱讀** | 動態牆會隨視窗寬度切換為一至四欄，底部置中懸浮導覽；閱讀時正文置中，右側顯示作者、本帖資訊與繼續瀏覽，底部懸浮閱讀工具列；支援即時縮放視窗、獨立捲動、鍵盤操作與滑鼠前進／後退側鍵。 |
 
 同時保留動態／文章／留言瀏覽、內容搜尋、多帳號、訪客模式、本機收藏與瀏覽紀錄，以及明暗主題、閱讀字級和首頁分類自訂。
 
 ## 介面預覽
 
-Android · M3E 標準介面（1.5.2，2026-11-08）
+Android · M3E 標準介面（1.5.6，2026-12-01）
 
 <p align="center">
-  <img src="docs/media/screenshots/android-home-1.5.2.avif" width="31%" alt="Android M3E 首頁：標準頂部分類、動態列表與底部導覽列，關閉懸浮控制項">
-  <img src="docs/media/screenshots/android-article-1.5.2.avif" width="31%" alt="Android M3E 圖文詳細頁：封面、正文與圖片">
-  <img src="docs/media/screenshots/android-settings-1.5.2.avif" width="31%" alt="Android M3E 分類設定：外觀、關注、隱私、儲存空間與帳號管理">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-home-1.5.6.avif" width="31%" alt="Android M3E 首頁：標準頂部分類、動態列表與底部導覽，關閉懸浮控制項">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-comments-1.5.6.avif" width="31%" alt="Android M3E 留言區：連接式分組留言、樓中樓子卡片與排序按鈕組">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-settings-1.5.6.avif" width="31%" alt="Android 設定：外觀與導覽、閱讀與留言、圖片與媒體等八個分類">
 </p>
-<p align="center"><sub>Android · 首頁／圖文詳細頁／分類設定</sub></p>
+<p align="center"><sub>Android · 首頁／留言區／分類設定</sub></p>
 
 <details>
-<summary>Android · 開啟液態玻璃（1.5.2，點擊展開）</summary>
+<summary>Android · 開啟液態玻璃（1.5.6，點擊展開）</summary>
 
 <p align="center">
-  <img src="docs/media/screenshots/android-liquid-glass-1.5.2.avif" width="45%" alt="Android 深色主題下開啟液態玻璃：頂部分類列與底部懸浮導覽列折射背後的圖片內容">
-  <img src="docs/media/screenshots/android-liquid-glass-follow-1.5.2.avif" width="45%" alt="Android 關注頁液態玻璃：使用者關注分類、搜尋按鈕與底部懸浮導覽列折射背後的內容">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-liquid-glass-1.5.6.avif" width="45%" alt="Android 深色主题下开启液态玻璃：顶部分类栏与底部悬浮导航折射背后的图片内容">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-liquid-glass-digital-1.5.6.avif" width="45%" alt="Android 数码分类液态玻璃：顶部分类栏、按钮与底部悬浮导航折射背后的内容">
 </p>
-<p align="center"><sub>Android · 液態玻璃：首頁／關注 · 2026-11-08</sub></p>
+<p align="center"><sub>Android · 液态玻璃：首页 / 数码 · 2026-12-01</sub></p>
 
 </details>
 
-Windows · 1.5.2（2026-11-08）
+Windows · 1.5.6（2026-12-01）
 
 <p align="center">
-  <img src="docs/media/screenshots/windows-home-1.5.2.avif" width="96%" alt="Windows 桌面版首頁：液態玻璃懸浮側邊欄、頂部分類與三欄動態牆">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/windows-home-1.5.6.avif" width="96%" alt="Windows 桌面版首頁：置中頂欄、底部置中懸浮導覽與四欄動態牆">
 </p>
-<p align="center"><sub>Windows · 懸浮導覽與三欄動態牆</sub></p>
+<p align="center"><sub>Windows · 底部懸浮導覽與四欄動態牆</sub></p>
 
 <p align="center">
-  <img src="docs/media/screenshots/windows-reading-1.5.2.avif" width="96%" alt="Windows 大螢幕閱讀：置中正文、右側作者卡片與繼續瀏覽動態牆">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/windows-reading-1.5.6.avif" width="96%" alt="Windows 大螢幕閱讀：置中文章、右側作者卡、本帖資訊與繼續瀏覽，底部懸浮閱讀工具列">
 </p>
-<p align="center"><sub>Windows · 置中閱讀與右側繼續瀏覽</sub></p>
+<p align="center"><sub>Windows · 置中閱讀、右側輔助欄與閱讀工具列</sub></p>
 
 <p align="center">
-  <img src="docs/media/screenshots/windows-settings-1.5.2.avif" width="96%" alt="Windows 分類設定：左側分類與右側外觀、懸浮控制項及液態玻璃選項">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/windows-settings-1.5.6.avif" width="96%" alt="Windows 分類設定：左側分類與右側外觀、懸浮控制項及液態玻璃選項">
 </p>
 <p align="center"><sub>Windows · 分類設定與寬視窗版面</sub></p>
 

@@ -5,6 +5,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 import '../../components/html_text.dart';
 import '../content_filter_gate.dart';
+import '../reading_presentation.dart';
 import '../content_filter_text.dart';
 import '../../logic/content_filter/content_filter_projection.dart';
 import '../../logic/content_filter/content_filter_rule.dart';
@@ -63,7 +64,8 @@ class FeedReplyCard extends StatelessWidget {
   Widget _buildVisible(BuildContext context) {
     final isFeedReply = data.fetchType == 'feed_reply';
     return Material(
-      color: !isFeedReply || (isReply2Reply && !isTopReply)
+      // Feed replies sit inside connected list segments that own the container.
+      color: !isFeedReply
           ? Theme.of(context).colorScheme.onInverseSurface
           : Colors.transparent,
       borderRadius:
@@ -188,7 +190,10 @@ class FeedReplyCard extends StatelessWidget {
   Widget _image() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        double maxWidth = constraints.maxWidth;
+        var maxWidth = constraints.maxWidth;
+        if (ReadingPresentation.of(context)) {
+          maxWidth = wideReplyImageWidth(maxWidth, data.picArr!);
+        }
         return image(
           maxWidth,
           data.picArr!,
@@ -289,14 +294,18 @@ class FeedReplyCard extends StatelessWidget {
   }
 
   Widget _replyRows(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Material(
-      clipBehavior: Clip.hardEdge,
-      color: Theme.of(context).colorScheme.onInverseSurface,
-      borderRadius: const BorderRadius.all(Radius.circular(12)),
+      clipBehavior: Clip.antiAlias,
+      // One tonal step above the comment container, in both light and dark.
+      color: Color.alphaBlend(
+          colors.onSurface.withValues(alpha: .06), colors.onInverseSurface),
+      borderRadius: const BorderRadius.all(Radius.circular(16)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: 4),
           ...(data.replyRows ?? <Datum>[])
               .map((item) => _replyRowsItem(context, item)),
           if (data.replyRowsMore != null && data.replyRowsMore! > 0)
@@ -315,7 +324,7 @@ class FeedReplyCard extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
                 child: Text(
                   '查看更多回复(${data.replynum})',
                   style: TextStyle(
@@ -325,6 +334,8 @@ class FeedReplyCard extends StatelessWidget {
                 ),
               ),
             )
+          else
+            const SizedBox(height: 4),
         ],
       ),
     );
@@ -371,7 +382,7 @@ class FeedReplyCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         child: ContentFilterText(
             source: reply.message ?? '',
             builder: (message) => htmlText(
@@ -558,7 +569,9 @@ class _MorePanel extends StatelessWidget {
               onTap: () async => await menuActionHandler(PanelAction.top),
               minLeadingWidth: 0,
               leading: Icon(
-                  isTop ? Icons.vertical_align_bottom : Icons.vertical_align_top,
+                  isTop
+                      ? Icons.vertical_align_bottom
+                      : Icons.vertical_align_top,
                   size: 19),
               title: Text(isTop ? '取消置顶' : '置顶',
                   style: Theme.of(context).textTheme.titleSmall),
@@ -594,4 +607,24 @@ class _MorePanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Wide reading keeps comment pictures to a glanceable size: the grid is at
+/// most 360 wide and a single picture is at most about 320 tall. Mirrors the
+/// single-picture sizing in `image()`, whose height scales with the width.
+double wideReplyImageWidth(double maxWidth, List<String> picArr) {
+  var width = maxWidth < 360 ? maxWidth : 360.0;
+  if (picArr.length != 1) return width;
+  final lp = Utils.getImageLp(picArr.first);
+  final ratioWH = lp[0] / lp[1];
+  final ratioHW = lp[1] / lp[0];
+  final cell = (1 - 10 / width) / 3;
+  final factor = ratioWH > 1.5
+      ? 1.0
+      : (ratioWH >= 1 || (lp[1] > lp[0] && ratioHW < 1.5))
+          ? 2 * cell
+          : cell;
+  final height = width * factor * (ratioHW < 22 / 9 ? ratioHW : 22 / 9);
+  if (height > 320) width = width * 320 / height;
+  return width;
 }
