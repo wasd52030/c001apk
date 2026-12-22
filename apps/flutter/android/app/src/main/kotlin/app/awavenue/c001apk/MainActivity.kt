@@ -221,8 +221,10 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     private fun getInstalledApps(): List<Map<String, Any?>> {
+        // Fork privacy tweak: only report this app itself, so the app list
+        // does not enumerate other installed packages.
         var appList = packageManager.getInstalledApplications(0).filter { info ->
-            (info.flags and ApplicationInfo.FLAG_SYSTEM) != ApplicationInfo.FLAG_SYSTEM
+            info.packageName == packageName
         }
         return appList.map { info ->
             val packageInfo = packageManager.getPackageInfo(info.packageName, 0)
