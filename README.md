@@ -18,7 +18,7 @@
 
 ## 關於
 
-基於 [c001apk-flutter](https://github.com/bggRGjQaUbCoE/c001apk-flutter) 持續維護的非官方酷安用戶端，主要支援 Android 與 Windows。在輕量的瀏覽體驗上，加入 HDR／Live 實況圖片、液態玻璃、大螢幕閱讀和本機內容過濾，由於對『 android.permission.QUERY_ALL_PACKAGES 』權限的反感，特fork來ban掉該權限
+基於 [c001apk-flutter](https://github.com/bggRGjQaUbCoE/c001apk-flutter) 持續維護的非官方酷安用戶端，主要支援 Android 與 Windows。在輕量的瀏覽體驗上，加入 HDR／Live 實況圖片、液態玻璃、大螢幕閱讀和本機內容過濾，由於對『 android.permission.QUERY_ALL_PACKAGES 』權限的反感，特 fork 來 ban 掉該權限；應用清單也改為只回傳本應用自身，不列舉裝置上其他已安裝的套件
 
 ## 特色功能
 
@@ -51,10 +51,10 @@ Android · M3E 標準介面（1.5.6，2026-12-01）
 <summary>Android · 開啟液態玻璃（1.5.6，點擊展開）</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-liquid-glass-1.5.6.avif" width="45%" alt="Android 深色主题下开启液态玻璃：顶部分类栏与底部悬浮导航折射背后的图片内容">
-  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-liquid-glass-digital-1.5.6.avif" width="45%" alt="Android 数码分类液态玻璃：顶部分类栏、按钮与底部悬浮导航折射背后的内容">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-liquid-glass-1.5.6.avif" width="45%" alt="Android 深色主題下開啟液態玻璃：頂部分類欄與底部懸浮導覽折射背後的圖片內容">
+  <img src="https://raw.githubusercontent.com/TG-Twilight/c001apk/main/docs/media/screenshots/android-liquid-glass-digital-1.5.6.avif" width="45%" alt="Android 數碼分類液態玻璃：頂部分類欄、按鈕與底部懸浮導覽折射背後的內容">
 </p>
-<p align="center"><sub>Android · 液态玻璃：首页 / 数码 · 2026-12-01</sub></p>
+<p align="center"><sub>Android · 液態玻璃：首頁／數碼 · 2026-12-01</sub></p>
 
 </details>
 
@@ -98,7 +98,7 @@ Windows · 1.5.6（2026-12-01）
 - **液態玻璃**：在「設定 → 外觀與導覽」中開啟懸浮控制項與液態玻璃，並選擇效果強度。
 - **HDR 與實況圖片**：「我不想看 HDR」只會改變靜態大圖的顯示方式，不影響實況播放、縮圖素材標示及原始檔儲存。
 
-Android 套件名稱與其他實現不同，可與其他套件名稱的客戶端獨立安裝，帳號及本機資料不會自動遷移。
+Android 套件名稱與其他實現不同，可與其他套件名稱的用戶端獨立安裝，帳號及本機資料不會自動遷移。
 
 > [!NOTE]
 > 部分內容仍受到登入、人機驗證和伺服器端 API 限制，驗證通過後的處理及部分帳號操作仍有待完善。
